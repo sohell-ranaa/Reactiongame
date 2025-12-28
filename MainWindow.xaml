@@ -1,0 +1,131 @@
+<Window x:Class="ReactionGame.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Reaction Game - Catch the Targets!"
+        Height="650"
+        Width="800"
+        WindowStartupLocation="CenterScreen"
+        Background="#1a1a2e"
+        ResizeMode="NoResize">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="80"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="60"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header / Score Panel -->
+        <Border Grid.Row="0" Background="#16213e" Padding="20,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" HorizontalAlignment="Center">
+                    <TextBlock Text="SCORE" Foreground="#888" FontSize="12" HorizontalAlignment="Center"/>
+                    <TextBlock x:Name="ScoreText" Text="0" Foreground="#00ff88" FontSize="28" FontWeight="Bold" HorizontalAlignment="Center"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" HorizontalAlignment="Center">
+                    <TextBlock Text="TIME" Foreground="#888" FontSize="12" HorizontalAlignment="Center"/>
+                    <TextBlock x:Name="TimeText" Text="30" Foreground="#ff6b6b" FontSize="28" FontWeight="Bold" HorizontalAlignment="Center"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" HorizontalAlignment="Center">
+                    <TextBlock Text="MISSED" Foreground="#888" FontSize="12" HorizontalAlignment="Center"/>
+                    <TextBlock x:Name="MissedText" Text="0" Foreground="#ffa502" FontSize="28" FontWeight="Bold" HorizontalAlignment="Center"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="3" HorizontalAlignment="Center">
+                    <TextBlock Text="HIGH SCORE" Foreground="#888" FontSize="12" HorizontalAlignment="Center"/>
+                    <TextBlock x:Name="HighScoreText" Text="0" Foreground="#a29bfe" FontSize="28" FontWeight="Bold" HorizontalAlignment="Center"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="4" HorizontalAlignment="Center">
+                    <TextBlock Text="DIFFICULTY" Foreground="#888" FontSize="12" HorizontalAlignment="Center"/>
+                    <TextBlock x:Name="DifficultyText" Text="MEDIUM" Foreground="#ff9f43" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Game Area -->
+        <Canvas x:Name="GameCanvas" Grid.Row="1" Background="#1a1a2e" ClipToBounds="True">
+            <!-- Targets will be added here dynamically -->
+        </Canvas>
+
+        <!-- Start Screen Overlay -->
+        <Border x:Name="StartOverlay" Grid.Row="1" Background="#ee1a1a2e">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                <TextBlock Text="REACTION GAME" FontSize="48" FontWeight="Bold" Foreground="#00ff88" HorizontalAlignment="Center"/>
+                <TextBlock Text="Click the targets before they disappear!" FontSize="16" Foreground="#aaa" HorizontalAlignment="Center" Margin="0,10,0,30"/>
+
+                <!-- Difficulty Selection -->
+                <TextBlock Text="SELECT DIFFICULTY" FontSize="14" Foreground="#888" HorizontalAlignment="Center" Margin="0,0,0,15"/>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,30">
+                    <Button x:Name="EasyButton" Content="EASY" Width="100" Height="40" FontSize="14" FontWeight="Bold"
+                            Background="#27ae60" Foreground="White" BorderThickness="0" Cursor="Hand" Margin="5" Click="EasyButton_Click"/>
+                    <Button x:Name="MediumButton" Content="MEDIUM" Width="100" Height="40" FontSize="14" FontWeight="Bold"
+                            Background="#f39c12" Foreground="White" BorderThickness="3" BorderBrush="White" Cursor="Hand" Margin="5" Click="MediumButton_Click"/>
+                    <Button x:Name="HardButton" Content="HARD" Width="100" Height="40" FontSize="14" FontWeight="Bold"
+                            Background="#e74c3c" Foreground="White" BorderThickness="0" Cursor="Hand" Margin="5" Click="HardButton_Click"/>
+                </StackPanel>
+
+                <!-- Sound Toggle -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,20">
+                    <TextBlock Text="SOUND:" Foreground="#888" FontSize="14" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                    <Button x:Name="SoundToggleButton" Content="ON" Width="60" Height="30" FontSize="12" FontWeight="Bold"
+                            Background="#00ff88" Foreground="#1a1a2e" BorderThickness="0" Cursor="Hand" Click="SoundToggleButton_Click"/>
+                </StackPanel>
+
+                <Button x:Name="StartButton" Content="START GAME" Width="200" Height="50" FontSize="18" FontWeight="Bold"
+                        Background="#00ff88" Foreground="#1a1a2e" BorderThickness="0" Cursor="Hand" Click="StartButton_Click"/>
+
+                <!-- Difficulty Info -->
+                <Border Background="#16213e" CornerRadius="10" Padding="15" Margin="0,25,0,0">
+                    <StackPanel>
+                        <TextBlock Text="DIFFICULTY INFO" FontSize="12" Foreground="#888" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+                        <TextBlock Text="EASY: 45 sec, slow targets, +50% lifetime" Foreground="#27ae60" FontSize="12" HorizontalAlignment="Center"/>
+                        <TextBlock Text="MEDIUM: 30 sec, normal speed" Foreground="#f39c12" FontSize="12" HorizontalAlignment="Center"/>
+                        <TextBlock Text="HARD: 20 sec, fast targets, -30% lifetime" Foreground="#e74c3c" FontSize="12" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Border>
+
+        <!-- Countdown Overlay -->
+        <Border x:Name="CountdownOverlay" Grid.Row="1" Background="#ee1a1a2e" Visibility="Collapsed">
+            <TextBlock x:Name="CountdownText" Text="3" FontSize="120" FontWeight="Bold" Foreground="#00ff88"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Border>
+
+        <!-- Game Over Overlay -->
+        <Border x:Name="GameOverOverlay" Grid.Row="1" Background="#ee1a1a2e" Visibility="Collapsed">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                <TextBlock Text="GAME OVER" FontSize="48" FontWeight="Bold" Foreground="#ff6b6b" HorizontalAlignment="Center"/>
+                <TextBlock x:Name="FinalScoreText" Text="Final Score: 0" FontSize="24" Foreground="White" HorizontalAlignment="Center" Margin="0,20,0,5"/>
+                <TextBlock x:Name="AccuracyText" Text="Accuracy: 0%" FontSize="16" Foreground="#aaa" HorizontalAlignment="Center" Margin="0,5,0,5"/>
+                <TextBlock x:Name="NewHighScoreText" Text="" FontSize="18" Foreground="#ffd700" HorizontalAlignment="Center" Margin="0,0,0,30"/>
+                <Button x:Name="PlayAgainButton" Content="PLAY AGAIN" Width="200" Height="50" FontSize="18" FontWeight="Bold"
+                        Background="#00ff88" Foreground="#1a1a2e" BorderThickness="0" Cursor="Hand" Click="PlayAgainButton_Click"/>
+                <Button x:Name="MainMenuButton" Content="MAIN MENU" Width="150" Height="35" FontSize="14"
+                        Background="#444" Foreground="White" BorderThickness="0" Cursor="Hand" Margin="0,15,0,0" Click="MainMenuButton_Click"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Footer -->
+        <Border Grid.Row="2" Background="#16213e" Padding="20,10">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <TextBlock Text="Green = +10 pts" Foreground="#00ff88" FontSize="14" Margin="0,0,30,0"/>
+                <TextBlock Text="Blue = +20 pts" Foreground="#00d4ff" FontSize="14" Margin="0,0,30,0"/>
+                <TextBlock Text="Gold = +50 pts (rare!)" Foreground="#ffd700" FontSize="14" Margin="0,0,30,0"/>
+                <TextBlock Text="Red = BOMB -30 pts!" Foreground="#ff4757" FontSize="14"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
